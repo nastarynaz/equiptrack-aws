@@ -1,6 +1,6 @@
 # Week 14 testing evidence
 
-The [local run](local-week14.log) passed on 10 December 2026. A separate [browser run](local-ui.log) verified create, lookup, edit and deletion. The [browser screenshot](local-ui.png) shows the saved edit. The [AWS run](aws-week14.log) also passed on the Cloud9-managed EC2 host using source commit `2da9d4c`. See the [AWS infrastructure checks](aws-infra.log) and [authenticated Cloud9 preview](aws-preview.png). The video and post-recording cleanup evidence are pending.
+The [local run](local-week14.log) passed on 10 December 2026. A separate [browser run](local-ui.log) verified create, lookup, edit and deletion. The [browser screenshot](local-ui.png) shows the saved edit. The [AWS run](aws-week14.log) also passed on the Cloud9-managed EC2 host using source commit `2da9d4c`. See the [AWS infrastructure checks](aws-infra.log) and [authenticated Cloud9 preview](aws-preview.png). The demo was recorded on 10 December 2026. After recording, the Week 14 containers were taken down and the project EC2 instance reached [Stopped](aws-ec2-stopped.png). The earlier EquipTrack EC2 instance was already stopped during the inventory check. Project EBS volumes and ECR repositories remain pending deletion.
 
 To reproduce the verification on the dedicated AWS EquipTrack stack:
 
