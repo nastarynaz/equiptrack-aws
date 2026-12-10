@@ -1,0 +1,24 @@
+AWS Academy Learner Lab cleanup verification
+Date: 2026-12-10
+Time: 16:52 WIB (2026-12-10T09:52:35Z)
+Region: us-east-1
+Scope: EquipTrack Week 14 and retained EquipTrack Week 12 resources
+
+Cloud9 environments
+- EquipTrack: deletion succeeded in AWS Cloud9 console.
+- EquipTrack-SSH: deletion submitted; its managed EC2 instance subsequently appeared Terminated and its environment no longer appeared in My environments.
+
+EC2 instances
+- i-006068bc2468316bc (aws-cloud9-EquipTrack-ab79ffb39df7477298f8cc7e018102d8): Terminated.
+- i-09a8e54e32b298e12 (aws-cloud9-EquipTrack-SSH-0cbe7c6893d844fc80178be8568fc657): Terminated.
+- MonolithicAppServer was the only other instance in the Instances view and was left untouched as an unrelated course resource.
+
+ECR private repositories
+- equiptrack-frontend: deletion succeeded; console showed no repositories remaining after the next deletion.
+- equiptrack-backend: deletion succeeded; console showed “No repositories were found.”
+
+EBS volumes and snapshots
+- The Volumes view contained only the volume attached to MonolithicAppServer. No EquipTrack project volume remained.
+- The Snapshots view showed no snapshots in us-east-1.
+
+No access keys, secret keys, passwords, or session tokens are included in this evidence.
