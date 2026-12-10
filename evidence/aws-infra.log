@@ -1,0 +1,21 @@
+Observed from AWS Academy CLI in us-east-1 on 10 December 2026.
+Instance ID	Type	State	Availability zone	Root device	Security group ID	EBS volume ID
+i-09a8e54e32b298e12	t3.small	running	us-east-1a	ebs	sg-0ab3a2d640cd316b5	vol-077914707820f657e
+Host security group ingress
+[
+    {
+        "Protocol": "tcp",
+        "From": 22,
+        "To": 22,
+        "IPv4": [
+            "35.172.155.192/27",
+            "35.172.155.96/27"
+        ],
+        "IPv6": []
+    }
+]
+Root EBS volume
+State	Type	Size GiB	Encrypted
+in-use	gp3	10	False
+Filesystem backing Docker data
+/dev/nvme0n1p1 xfs

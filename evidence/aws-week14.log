@@ -1,0 +1,88 @@
+Environment: AWS Academy Cloud9 EC2 | Region: us-east-1
+Source commit: 2da9d4c
+UTC host check: 2026-12-10T08:29:45Z
+NAME                                   IMAGE                        COMMAND                  SERVICE            CREATED          STATUS                    PORTS
+equiptrack-week14-backend-service-1    equiptrack-backend:week12    "docker-entrypoint.s…"   backend-service    33 seconds ago   Up 16 seconds             3000/tcp
+equiptrack-week14-db-1                 mysql:8.4                    "docker-entrypoint.s…"   db                 33 seconds ago   Up 32 seconds (healthy)
+equiptrack-week14-frontend-service-1   equiptrack-frontend:week12   "/docker-entrypoint.…"   frontend-service   33 seconds ago   Up 16 seconds             127.0.0.1:8080->8080/tcp
+UTC started 2026-12-10T08:29:45Z
+GET /health HTTP 200 (expected 200)
+{"database":"reachable"}
+PASS Create equipment (201)
+PASS Read equipment (200)
+PASS Update equipment (200)
+PASS Read updated equipment (200)
+PASS updated values persisted
+PASS Delete equipment (204)
+PASS Read deleted equipment (404)
+PASS Reject Boolean quantity (400)
+PASS Update nonexistent equipment (404)
+PASS Delete nonexistent equipment (404)
+
+SECURITY
+POST /equipment HTTP 400 (expected 400)
+GET /equipment/not-a-uuid HTTP 400 (expected 400)
+PASS: frontend-service port bindings {"8080/tcp": [{"HostIp": "127.0.0.1", "HostPort": "8080"}]}
+PASS: backend-service port bindings {}
+PASS: db port bindings {}
+
+PERSISTENCE
+POST /equipment HTTP 201 (expected 201)
+GET /equipment/95c54f70-c0ac-463b-a4b5-9c46a41ae8c3 HTTP 200 (expected 200)
+ Container equiptrack-week14-frontend-service-1  Stopping
+ Container equiptrack-week14-frontend-service-1  Stopped
+ Container equiptrack-week14-frontend-service-1  Removing
+ Container equiptrack-week14-frontend-service-1  Removed
+ Container equiptrack-week14-backend-service-1  Stopping
+ Container equiptrack-week14-backend-service-1  Stopped
+ Container equiptrack-week14-backend-service-1  Removing
+ Container equiptrack-week14-backend-service-1  Removed
+ Container equiptrack-week14-db-1  Stopping
+ Container equiptrack-week14-db-1  Stopped
+ Container equiptrack-week14-db-1  Removing
+ Container equiptrack-week14-db-1  Removed
+ Network equiptrack-week14_database  Removing
+ Network equiptrack-week14_edge  Removing
+ Network equiptrack-week14_edge  Removed
+ Network equiptrack-week14_database  Removed
+ Network equiptrack-week14_database  Creating
+ Network equiptrack-week14_database  Created
+ Network equiptrack-week14_edge  Creating
+ Network equiptrack-week14_edge  Created
+ Container equiptrack-week14-db-1  Creating
+ Container equiptrack-week14-db-1  Created
+ Container equiptrack-week14-backend-service-1  Creating
+ Container equiptrack-week14-backend-service-1  Created
+ Container equiptrack-week14-frontend-service-1  Creating
+ Container equiptrack-week14-frontend-service-1  Created
+ Container equiptrack-week14-db-1  Starting
+ Container equiptrack-week14-db-1  Started
+ Container equiptrack-week14-db-1  Waiting
+ Container equiptrack-week14-db-1  Healthy
+ Container equiptrack-week14-backend-service-1  Starting
+ Container equiptrack-week14-backend-service-1  Started
+ Container equiptrack-week14-frontend-service-1  Starting
+ Container equiptrack-week14-frontend-service-1  Started
+ Container equiptrack-week14-db-1  Waiting
+ Container equiptrack-week14-frontend-service-1  Waiting
+ Container equiptrack-week14-backend-service-1  Waiting
+ Container equiptrack-week14-frontend-service-1  Healthy
+ Container equiptrack-week14-db-1  Healthy
+ Container equiptrack-week14-backend-service-1  Healthy
+PASS: MySQL reused volume equiptrack-week14_mysql-data
+GET /equipment/95c54f70-c0ac-463b-a4b5-9c46a41ae8c3 HTTP 200 (expected 200)
+PASS: record UUID and payload unchanged
+
+FAILURE AND RECOVERY
+GET /health HTTP 200 (expected 200)
+ Container equiptrack-week14-db-1  Stopping
+ Container equiptrack-week14-db-1  Stopped
+GET /health HTTP 500 (expected 500)
+{"message":"An internal error occurred."}
+ Container equiptrack-week14-db-1  Starting
+ Container equiptrack-week14-db-1  Started
+GET /health HTTP 200 (expected 200)
+GET /equipment/95c54f70-c0ac-463b-a4b5-9c46a41ae8c3 HTTP 200 (expected 200)
+PASS: record UUID and payload unchanged
+DELETE /equipment/95c54f70-c0ac-463b-a4b5-9c46a41ae8c3 HTTP 204 (expected 204)
+UTC finished 2026-12-10T08:30:22Z

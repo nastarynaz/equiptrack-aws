@@ -1,6 +1,8 @@
 # Week 14 testing evidence
 
-The [local run](local-week14.log) passed on 10 December 2026. A separate [browser run](local-ui.log) verified create, lookup, edit and deletion. The [browser screenshot](local-ui.png) shows the saved edit. Run the same verification on the dedicated AWS EquipTrack stack:
+The [local run](local-week14.log) passed on 10 December 2026. A separate [browser run](local-ui.log) verified create, lookup, edit and deletion. The [browser screenshot](local-ui.png) shows the saved edit. The [AWS run](aws-week14.log) also passed on the Cloud9-managed EC2 host using source commit `2da9d4c`. See the [AWS infrastructure checks](aws-infra.log) and [authenticated Cloud9 preview](aws-preview.png). The video and post-recording cleanup evidence are pending.
+
+To reproduce the verification on the dedicated AWS EquipTrack stack:
 
 ```bash
 mkdir -p evidence

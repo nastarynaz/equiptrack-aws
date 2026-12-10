@@ -6,6 +6,8 @@ EquipTrack manages laboratory equipment. The browser creates, finds, updates and
 - [AWS Academy deployment and cleanup](docs/deployment-plan.md)
 - [Testing evidence and reproduction](evidence/README.md)
 
+The Week 14 build ran on AWS Academy Cloud9-managed EC2 in `us-east-1`. The [AWS verification log](evidence/aws-week14.log) records passing CRUD, input and network checks, persistence, and recovery.
+
 ## Local setup
 
 Install Docker Engine with Docker Compose v2, OpenSSL, curl and Python 3. From the repository root, run:
