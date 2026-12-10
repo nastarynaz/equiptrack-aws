@@ -1,27 +1,11 @@
-# Track B architecture
+# EquipTrack architecture
 
-EquipTrack uses an Nginx frontend and an Express API, with MySQL as a third container. The stack was verified locally and on the Cloud9-managed Cloud9-managed EC2 · t3.small `EquipTrack-SSH` in `us-east-1`. See the [editable SVG](architecture.svg).
+[Open the architecture diagram](architecture.svg). Nginx serves the UI and proxies same-origin JSON requests to Express. Express connects to MySQL with the application database user and parameterized SQL. The frontend and API share the `edge` bridge. Only the API and MySQL join the internal `database` bridge. MySQL stores files in the `mysql-data` named volume.
 
-```mermaid
-flowchart LR
-    client["Browser / terminal"]
-    subgraph aws["AWS Academy · us-east-1"]
-        subgraph vpc["LabVPC · Public Subnet1 · Cloud9 SSH"]
-            subgraph host["Cloud9-managed EC2 · t3.small"]
-                frontend["Nginx frontend · 8080"]
-                backend["Express API · 3000"]
-                db["MySQL · 3306 · persistent volume"]
-                frontend <-->|"HTTP / JSON · edge bridge"| backend
-                backend <-->|"MySQL · internal database bridge"| db
-            end
-        end
-        profile["Lab-provided IAM identity"]
-        registry["Private Amazon ECR repositories"]
-        profile -. "Authorized image push and pull" .-> registry
-        registry -. "Application images" .-> host
-    end
-    client <-->|"Loopback preview or authorized tunnel"| frontend
-    repo["Private GitHub repository"] -. "Versioned source" .-> host
-```
+## AWS deployment design
 
-Only the frontend is bound to the host loopback address. The backend joins both Docker networks. MySQL joins only the internal database network and keeps its data in a named volume. The Academy deployment uses Cloud9 SSH. Tests run at the host’s loopback address. ECR operations use the temporary lab identity. Both private repositories were verified with tag `week12`. The test stack ran the same images built on its EC2 host. Database traffic uses the application MySQL account and parameterized queries.
+The project uses an AWS Academy Cloud9-managed EC2 instance and the provided VPC and subnet. Cloud9's authenticated IDE preview reaches Nginx on host loopback, port 8080. Express port 3000 and MySQL port 3306 stay inside Docker. The Cloud9-managed security group handles SSH. The EC2 host's storage backs the Docker named volume. Source is versioned in public GitHub, and the Week 14 procedure builds its images from source.
+
+## Trade-offs
+
+One EC2 host keeps the demo and deployment reproducible within the lab, with a single host as a failure point. MySQL on the host volume survives a Compose recreation and a database process outage. It requires separate backup and recovery planning for host or volume loss. A managed database could reduce administration and support independent recovery, with added service cost, network setup and lab permissions. The authenticated Cloud9 preview reduces public exposure and requires a lab session for live access.
