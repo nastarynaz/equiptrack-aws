@@ -7,7 +7,7 @@ const editorTitle = document.querySelector('#editor-title');
 const status = document.querySelector('#status');
 const save = document.querySelector('#save');
 const remove = document.querySelector('#delete');
-const reset = document.querySelector('#reset');
+const newRecord = document.querySelector('#new-record');
 const fields = ['name', 'category', 'quantity', 'condition'];
 let activeId = '';
 
@@ -35,7 +35,7 @@ function showRecord(record) {
   equipmentId.value = activeId;
   editorTitle.textContent = activeId ? 'Edit equipment' : 'Add equipment';
   save.textContent = activeId ? 'Save changes' : 'Create record';
-  reset.hidden = remove.hidden = !activeId;
+  newRecord.hidden = remove.hidden = !activeId;
   editor.reset();
   if (record) {
     fields.forEach((field) => { editor.elements[field].value = record[field]; });
@@ -65,7 +65,7 @@ editor.addEventListener('submit', async (event) => {
   }
 });
 
-reset.addEventListener('click', () => {
+newRecord.addEventListener('click', () => {
   showRecord(null);
   status.textContent = '';
   editor.elements.name.focus();
