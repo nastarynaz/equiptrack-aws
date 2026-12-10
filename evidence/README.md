@@ -1,6 +1,6 @@
 # Week 14 testing evidence
 
-Run the verification on a dedicated EquipTrack stack:
+The [local run](local-week14.log) passed on 10 December 2026. Run the same verification on the dedicated AWS EquipTrack stack:
 
 ```bash
 mkdir -p evidence

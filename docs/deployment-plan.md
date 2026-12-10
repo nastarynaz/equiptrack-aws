@@ -1,8 +1,32 @@
-# Deployment plan
+# Deploy EquipTrack in AWS Academy
 
-1. Open AWS Academy course 195218 and launch the Vocareum lab from the microservices instructions. Verify the federated lab identity, region, and remaining lab budget.
-2. Create a Cloud9 EC2 environment using SSH, t3.small, Amazon Linux 2023, LabVPC, and Public Subnet1. Keep the 30-minute idle timeout and the Cloud9-managed SSH rule. Direct EC2 and Cloud9 SSM attempts were blocked by IAM. The Cloud9 SSH setup worked.
-3. Upload a Git archive of the application source in Cloud9. The lab host provides Docker Engine 25.0.14. Install Docker Compose 2.39.4 from the official release and verify its SHA-256 checksum. Start the stack with `bash scripts/run-stack.sh`. The script creates a local database password if none is configured.
-4. Check `docker compose ps` and `curl --fail http://127.0.0.1:8080/health`. Verify that the frontend HTML and proxied API respond through the host loopback interface. Run `bash scripts/smoke-test.sh http://127.0.0.1:8080` from a terminal on the host. Save the resource configuration and test output as evidence.
-5. If permitted, create private ECR repositories named `equiptrack-frontend` and `equiptrack-backend`. Use an authenticated temporary lab profile to run `bash scripts/push-to-ecr.sh us-east-1`. Verify the `week12` tag and image digests.
-6. Close the IDE, stop project EC2 instances, and verify each reaches Stopped before ending the lab. The final check confirmed both the SSH host and the residual SSM host were stopped. Vocareum showed 00:00 after End Lab. Cloud9 environments, EC2 storage, and ECR images were retained for assessment.
+## Start the lab
+
+Open the AWS Academy Workbench in Vocareum, start the lab, and follow the AWS link. Verify the Academy session and region `us-east-1`. Open the existing project environment `EquipTrack-SSH` in Cloud9. The Week 12 lab permitted this Cloud9-managed SSH environment and denied direct EC2 launch and Cloud9 SSM access. Check the current session before relying on those permissions.
+
+## Build and start
+
+Use an isolated folder for Week 14 on the project Cloud9 host. Docker Engine and Compose v2 must be available.
+
+```bash
+cd ~/environment
+git clone --branch week14 https://github.com/nastarynaz/equiptrack-aws.git equiptrack-week14
+cd equiptrack-week14
+git rev-parse --short HEAD
+bash scripts/run-stack.sh
+docker compose ps
+curl --fail --silent --show-error http://127.0.0.1:8080/health
+```
+
+If the folder already exists, run `git pull --ff-only` inside it before rebuilding. If another project stack occupies the port, choose a free loopback port, set `EQUIPTRACK_PORT` and use that port consistently in preview and test commands. Do not change the inbound security group to open the application port. Use the Cloud9 authenticated preview and the host terminal. The stack generates a local database password in the ignored `.env`.
+
+## Save evidence
+
+Follow the [testing evidence guide](../evidence/README.md). Record the branch commit, AWS region, instance status, verified access rules and associated storage. Save the logs outside AWS before cleanup. Keep AWS credential panels and secret environment files out of screenshots.
+
+## Clean up after the demo recording
+
+1. Confirm the video and evidence have been saved outside the lab. If retaining any project data, export it before deleting its volume.
+2. In the project folder, use `docker compose down` to stop the stack. Use `docker compose down --volumes` only if the project data has been exported or can be discarded.
+3. Review project-owned Cloud9 environments and associated EC2 instances, including any retained Week 12 resources. Delete confirmed disposable project environments and verify their managed instances terminate. Check whether any project EBS volumes or snapshots remain. Review any project ECR repositories and public IP allocations. Remove confirmed disposable resources with ongoing charges. Preserve resources provided by the course or used by other projects.
+4. Save final Console evidence for the project resource states. Use **End Lab** in Vocareum and verify the session ends.
