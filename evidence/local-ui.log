@@ -1,0 +1,5 @@
+Environment: local Docker Desktop | Source commit: db63da3
+PASS UI create and UUID shown
+PASS UI find by UUID
+PASS UI update and displayed quantity
+PASS UI delete with API read-back 404
