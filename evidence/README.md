@@ -1,5 +1,21 @@
-# Evidence
+# Week 14 testing evidence
 
-Cloud evidence identifies the AWS Academy course, Vocareum session, and any observed deployment results or permission errors. A local Docker run verifies the application separately. The evidence appendix labels the environment for every test.
+Run the verification on a dedicated EquipTrack stack:
 
-Store screenshots and test output here locally. Keep session credentials, private keys, database passwords, and live URLs outside version control and the submission archive.
+```bash
+mkdir -p evidence
+set -o pipefail
+bash scripts/verify-week14.sh http://127.0.0.1:8080 2>&1 | tee evidence/week14-verification.log
+```
+
+| Check | Evidence |
+| --- | --- |
+| Functionality | HTTP 200 for health and the CRUD smoke test output |
+| Input validation | HTTP 400 for Boolean quantity, malformed JSON, and invalid UUID |
+| Network exposure | Docker port bindings. Nginx binds to loopback, while Express and MySQL have no published host ports |
+| Persistence | Matching MySQL volume and unchanged equipment UUID and JSON through Compose down/up |
+| Failure and recovery | Health changes from 200 to 500, then back to 200 after MySQL starts. The saved record remains readable |
+| Cloud infrastructure | Capture the deployment host, relevant security group rules and storage, alongside the AWS test output |
+| Cleanup | Capture the final resource states after the demo recording and before ending the lab |
+
+Label test outputs with their execution environment. Review logs and screenshots for secrets before sharing.

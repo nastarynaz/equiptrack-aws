@@ -1,29 +1,40 @@
-# EquipTrack
+# EquipTrack · Cloud Computing Week 14
 
-EquipTrack is a small laboratory equipment inventory application for Week 12 of Cloud Computing at Universitas Gadjah Mada. It uses Track B (Containers): an Nginx frontend, an Express API, and MySQL on Docker Compose.
+EquipTrack manages laboratory equipment. The browser creates, finds, updates and deletes records by UUID. Nginx serves the interface and proxies the Express API. MySQL stores records on a Docker named volume.
 
-- [Architecture and network design](docs/architecture.md)
-- [AWS Academy deployment plan](docs/deployment-plan.md)
-- [Design brief](docs/design-brief.md)
-- [Evidence guide](evidence/README.md)
+- [Architecture and trade-offs](docs/architecture.md)
+- [AWS Academy deployment and cleanup](docs/deployment-plan.md)
+- [Testing evidence and reproduction](evidence/README.md)
 
-The two application images built and the Compose stack passed connectivity tests on AWS Academy Cloud9 in `us-east-1`. The host uses Amazon Linux 2023 and the course-provided lab network. Both private Amazon ECR repositories contain a verified `week12` image.
+## Local setup
 
-## Run locally
+Install Docker Engine with Docker Compose v2, OpenSSL, curl and Python 3. From the repository root, run:
 
-With Docker Engine and Compose installed, run `bash scripts/run-stack.sh`, then open `http://127.0.0.1:8080`. The script uses a generated database password in the ignored `.env` file unless one is already configured. For a different local port, set `EQUIPTRACK_PORT` before launching.
+```bash
+bash scripts/run-stack.sh
+```
 
-The frontend provides create, find by UUID, update, and delete actions. Run `bash scripts/smoke-test.sh http://127.0.0.1:8080` to verify the API. The tests require curl and Python 3.
+Open `http://127.0.0.1:8080`. The startup script generates the database password into a Git-ignored `.env` on first run. Use `EQUIPTRACK_PORT` to override the host port. The Node.js dependency lockfile is in `backend-service/package-lock.json`. The Compose file defines the runtime dependencies, networks and persistent volume.
 
 ## API
 
-| Method | Route | Success |
+| Method | Route | Successful response |
 | --- | --- | --- |
-| POST | `/equipment` | 201 |
-| GET | `/equipment/{id}` | 200 |
-| PUT | `/equipment/{id}` | 200 |
-| DELETE | `/equipment/{id}` | 204 |
+| GET | `/health` | 200 and database reachability |
+| POST | `/equipment` | 201 and the new record |
+| GET | `/equipment/{id}` | 200 and the record |
+| PUT | `/equipment/{id}` | 200 and the updated record |
+| DELETE | `/equipment/{id}` | 204 with an empty body |
 
-POST and PUT accept JSON with `name`, `category`, `quantity`, and `condition`. Quantity is a non-negative safe integer. Condition is `Good`, `Damaged`, or `Maintenance`. The service generates the UUID and UTC timestamps. Invalid input returns 400, missing equipment returns 404, duplicate IDs return 409, and unexpected errors return 500.
+POST and PUT accept JSON with `name`, `category`, a non-negative integer `quantity`, and a `condition` of `Good`, `Damaged`, or `Maintenance`. Invalid input returns 400. A valid UUID for a missing item returns 404. The health endpoint returns 500 when the application cannot reach MySQL.
 
-`GET /health` checks that the API can query MySQL. The frontend is bound to loopback, and neither Express nor MySQL publishes a host port.
+## Verification
+
+```bash
+bash scripts/smoke-test.sh http://127.0.0.1:8080
+bash scripts/verify-week14.sh http://127.0.0.1:8080
+```
+
+Run the second command on a dedicated demo stack. It temporarily stops MySQL and recreates the Compose containers while retaining the named volume. It checks input validation, actual host port bindings, the same saved record across recreation, and health before, during and after a MySQL outage. It removes its temporary record.
+
+For local cleanup, use `docker compose down` to retain the data volume. Use `docker compose down --volumes` after saving any needed records and evidence if the project volume should be deleted.
